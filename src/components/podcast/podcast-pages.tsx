@@ -82,7 +82,8 @@ export function PodcastHub() {
             open up beyond achievement.
           </p>
           <a className="circle-text-link" href="#conversations">
-            Explore all 16 conversations <span aria-hidden="true">↓</span>
+            Explore all {podcastEpisodes.length} conversations{" "}
+            <span aria-hidden="true">↓</span>
           </a>
         </div>
       </section>
@@ -97,7 +98,7 @@ export function PodcastHub() {
         >
           <Image
             src={latest.thumbnail}
-            alt="Reshma Nichani in conversation with Dr. Jack Skeen"
+            alt={`${latest.name} in conversation with Dr. Jack Skeen`}
             width={1280}
             height={720}
             priority
@@ -109,12 +110,14 @@ export function PodcastHub() {
           </span>
         </Link>
         <div className="circle-feature-copy">
-          <p className="rm-eyebrow">Latest conversation · Episode 16</p>
+          <p className="rm-eyebrow">
+            Latest conversation · Episode {latest.episode}
+          </p>
           <h2 id="featured-title">{latest.headline}</h2>
           <p className="circle-feature-name">{latest.name}</p>
           <p>{latest.summary}</p>
           <Link className="circle-text-link" href={episodePath(latest)}>
-            Discover Reshma’s story <span aria-hidden="true">↗</span>
+            Watch the conversation <span aria-hidden="true">↗</span>
           </Link>
           <span className="circle-meta">
             {durationLabel(latest.duration)} · With Dr. Jack Skeen

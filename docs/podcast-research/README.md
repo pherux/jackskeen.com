@@ -1,16 +1,16 @@
 # Inside the Circle — source and implementation notes
 
-Created September 23, 2026. The collection contains the 16 episodes present in Jack Skeen’s official podcast playlist on this date.
+Created September 23, 2026, with the 16 episodes in Jack Skeen’s official podcast playlist at that time. Episode 17, with Jayson Gaignard, was added on December 1, 2026.
 
 ## Primary sources
 
 - [Official podcast channel](https://www.youtube.com/@JackSkeen/podcasts)
 - [Inside the Circle playlist](https://www.youtube.com/playlist?list=PLLo13VP-wIOJTMpdZ5q0GwrVz5YENfA1B)
 - `episodes.json`: original episode titles, published descriptions, publication timestamps, durations, video URLs, and local artwork references. Each entry links directly to its source interview.
-- `playlist.json`: the playlist’s 16 video IDs and titles in newest-first order.
+- `playlist.json`: a snapshot of the original 16 video IDs and titles in newest-first order.
 - `transcripts/`: YouTube’s exported automatic transcripts for Reshma Nichani, David Riggs, and Jeff Durkee, used only for research. These files are not exposed as site downloads or published as transcripts.
 
-YouTube transcript export was unavailable for the other 13 episodes. Those profiles draw on their published descriptions. No invented quotations, financial results, company affiliations, graduation dates, or causal claims were added. The collection’s Roadmap-graduate classification follows the site owner’s instruction; the episode descriptions do not independently establish a graduation date for every participant.
+YouTube transcript export was unavailable for 13 of the original 16 episodes. Those profiles draw on their published descriptions. Episode 17’s profile draws on the published description and YouTube’s English auto-generated captions. No invented quotations, financial results, company affiliations, graduation dates, or causal claims were added. The collection’s Roadmap-graduate classification follows the site owner’s instruction; the episode descriptions do not independently establish a graduation date for every participant.
 
 Editorial summaries distinguish direct Roadmap/coaching experiences explicitly supported by the sources from broader themes of a conversation. Takeaways are editorial paraphrases. Reflection questions are original site content, visibly labeled as such. Guest roles are presented in their episode context rather than as independently verified current appointments.
 
@@ -25,7 +25,7 @@ Editorial summaries distinguish direct Roadmap/coaching experiences explicitly s
 ## Structure and editing
 
 - Hub: `/inside-the-circle`.
-- Sixteen statically generated guest routes: `/inside-the-circle/[slug]`.
+- Statically generated guest routes: `/inside-the-circle/[slug]`.
 - `src/data/podcast.ts` contains typed editorial content and joins it to the source metadata in newest-first playlist order. When adding an episode, add matching entries in both lists; keep their order synchronized.
 - Images are original episode artwork, served locally through `next/image`.
 - Each page contains a full video, profile, supported perspective, three takeaways, three original reflection prompts, related interviews, source attribution, and Roadmap links.
@@ -36,7 +36,7 @@ Editorial summaries distinguish direct Roadmap/coaching experiences explicitly s
 - Header, footer, and Client Stories link into the new hub.
 - No new dependency or environment variable is required. The existing `NEXT_PUBLIC_SITE_INDEXABLE=true` launch setting controls indexing on the new routes. Staging remains noindex; this change does not publish the site.
 
-## Verification
+## September 23, 2026 verification
 
 The visitor journey is collection → filtered guest list → guest page → interview / related stories → Roadmap.
 

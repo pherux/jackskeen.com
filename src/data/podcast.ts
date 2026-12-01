@@ -14,6 +14,29 @@ type Story = {
 };
 const stories: Story[] = [
   {
+    name: "Jayson Gaignard",
+    slug: "jayson-gaignard",
+    role: "Founder of Mastermind Talks and author of Community Made",
+    headline: "The power of real relationships",
+    summary:
+      "Jayson Gaignard talks with Jack Skeen about the loneliness of entrepreneurship, asking friends for help, and seeing your strengths through their eyes.",
+    story:
+      "Feeling isolated as an entrepreneur, Jayson started hosting small dinners. He nearly canceled the first one, unsure anyone would find it worthwhile. The conversation lasted more than four hours. He went on to found Mastermind Talks, an entrepreneur community he has deliberately kept small. In his book Community Made, he explores how to find and nurture relationships and get better at asking for help.",
+    shift:
+      "When Jack gathered feedback from people close to Jayson, Jayson expected a list of things to fix. What stayed with him was hearing what those people valued about him. He talks with Jack about learning to take that feedback seriously as he considers what comes next.",
+    topics: ["Relationships", "Natural strengths"],
+    takeaways: [
+      "A small gathering can give people the time and space to form friendships that last beyond the event.",
+      "Asking for help can be hard even when you have people you trust. Jayson suggests examining what keeps you from reaching out.",
+      "People who know you well can point out strengths you tend to overlook.",
+    ],
+    questions: [
+      "Who would you bring together for a dinner, and what might they have in common?",
+      "What is one specific thing you could ask a friend for help with this week?",
+      "What do your friends value about you that you tend to downplay?",
+    ],
+  },
+  {
     name: "Reshma Nichani",
     slug: "reshma-nichani",
     role: "Exploring a creative next chapter",
