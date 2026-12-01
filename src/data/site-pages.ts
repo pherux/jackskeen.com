@@ -369,7 +369,7 @@ export const sitePages: PageSpec[] = [
     eyebrow: "Success stories",
     title: "Client Stories",
     description:
-      "Watch Roadmap client videos from Mohnish Pabrai, Rob Fraser, and Matt Clark, and read published reflections on strengths, purpose, and direction.",
+      "Watch Roadmap client testimonials from Mohnish Pabrai, Rob Fraser, and Matt Clark, and read client reflections on strengths, purpose, and direction.",
     sections: [
       { eyebrow: "Featured story", title: "Approved client story required" },
       { eyebrow: "More perspectives", title: "Approved testimonials required" },

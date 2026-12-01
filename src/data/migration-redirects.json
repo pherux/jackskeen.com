@@ -50,8 +50,13 @@
     "statusCode": 301
   },
   {
+    "source": "/testimonials",
+    "destination": "/success-stories",
+    "statusCode": 301
+  },
+  {
     "source": "/testimonials/page/2",
-    "destination": "/testimonials",
+    "destination": "/success-stories",
     "statusCode": 301
   }
 ]

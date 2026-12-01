@@ -17,7 +17,7 @@ const inventory = JSON.parse(
 );
 const testimonialPaths = crawl
   .filter((entry) =>
-    new URL(entry.candidate.url).pathname.startsWith("/testimonials/"),
+    /^\/testimonials\/[^/]+\/?$/.test(new URL(entry.candidate.url).pathname),
   )
   .map((entry) =>
     new URL(entry.candidate.url).pathname.replace(/^\/|\/$/g, ""),
@@ -140,13 +140,20 @@ for (const slug of slugs) {
       if (
         ["https:", "http:", "mailto:", "tel:"].includes(url.protocol) &&
         !url.hostname.endsWith(".local")
-      )
+      ) {
+        if (
+          url.hostname === "jackskeen.com" &&
+          /^\/(?:all-)?testimonials\/?$/.test(url.pathname)
+        ) {
+          url.pathname = "/success-stories";
+        }
         element.attr(
           "href",
           url.hostname === "jackskeen.com"
             ? `${url.pathname}${url.search}${url.hash}`
             : url.href,
         );
+      }
     }
   }
   let previousHeading = 1;
@@ -179,30 +186,6 @@ for (const slug of slugs) {
       .digest("hex"),
     deferredSignup: ["community", "free-ebook"].includes(slug),
   });
-}
-// The old testimonial archive paginated the same 13 preserved public records.
-// Collect them at one equivalent archive without dropping the second page.
-const testimonialArchive = output.find(
-  (page) => page.pathname === "/testimonials",
-);
-const testimonials = output.filter((page) =>
-  page.pathname.startsWith("/testimonials/"),
-);
-const escapeHtml = (value) =>
-  value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-if (testimonialArchive) {
-  testimonialArchive.bodyHtml = testimonials
-    .map(
-      (page) =>
-        `<section><h2><a href="${page.pathname}">${escapeHtml(page.title)}</a></h2>${page.bodyHtml}</section>`,
-    )
-    .join("\n");
-  testimonialArchive.description =
-    "Read the original reader testimonials for The Circle Blueprint, preserved from Jack Skeen’s website.";
 }
 await writeFile(
   "src/data/legacy-pages.json",
