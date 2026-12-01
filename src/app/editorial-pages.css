@@ -389,19 +389,6 @@
   font-size: 15px;
   margin-top: 12px;
 }
-.roadmap-proof {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  align-items: center;
-  gap: 65px;
-}
-.roadmap-proof > div > p:not(.rm-eyebrow) {
-  color: var(--rm-muted);
-  margin-top: 22px;
-}
-.roadmap-proof .rm-text-link {
-  margin-top: 16px;
-}
 .investment-band {
   background: #084976;
   color: white;
@@ -471,16 +458,6 @@
 .client-film-grid .client-film figcaption {
   padding-bottom: 0;
 }
-.rm-quote-grid blockquote {
-  margin: 0;
-}
-.rm-quote-grid figcaption a {
-  display: inline-block;
-  margin-top: 8px;
-  color: var(--rm-blue);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 [id] {
   scroll-margin-top: 24px;
 }
@@ -515,9 +492,6 @@
   }
   .roadmap-detail-hero {
     gap: 28px;
-  }
-  .roadmap-proof {
-    gap: 35px;
   }
 }
 @media (max-width: 900px) {
@@ -570,8 +544,7 @@
   .editorial-split,
   .about-background,
   .roadmap-detail-hero,
-  .roadmap-fit,
-  .roadmap-proof {
+  .roadmap-fit {
     grid-template-columns: 1fr;
     gap: 30px;
   }

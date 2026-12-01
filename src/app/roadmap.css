@@ -350,40 +350,6 @@
   color: var(--rm-muted);
   line-height: 1.6;
 }
-.rm-quote-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-.rm-quote-grid figure {
-  margin: 0;
-  display: flex;
-  align-items: flex-start;
-  gap: 17px;
-  padding: 8px 30px;
-  border-left: 1px solid var(--rm-line);
-}
-.rm-quote-grid figure:first-child {
-  padding-left: 0;
-  border: 0;
-}
-.rm-quote-grid svg {
-  flex-shrink: 0;
-  color: #3291c7;
-}
-.rm-quote-grid p {
-  max-width: 190px;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 23px;
-  line-height: 1.25;
-}
-.rm-quote-grid figcaption {
-  margin-top: 20px;
-  padding-top: 14px;
-  border-top: 1px solid var(--rm-line);
-  font-size: 12px;
-  line-height: 1.65;
-  color: var(--rm-muted);
-}
 .rm-jack {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr 0.65fr;
@@ -898,13 +864,6 @@
   .rm-benefits article {
     padding-inline: 22px;
   }
-  .rm-quote-grid figure {
-    padding-inline: 18px;
-    gap: 10px;
-  }
-  .rm-quote-grid svg {
-    width: 25px;
-  }
   .brand-footer__main {
     align-items: flex-start;
   }
@@ -1049,32 +1008,6 @@
   .rm-document figure {
     max-width: 500px;
     margin-inline: auto;
-  }
-  .rm-quote-grid {
-    grid-template-columns: 1fr;
-  }
-  .rm-quote-grid figure,
-  .rm-quote-grid figure:first-child {
-    border-left: 0;
-    border-bottom: 1px solid var(--rm-line);
-    padding: 25px 0;
-    gap: 22px;
-  }
-  .rm-quote-grid figure:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-  .rm-quote-grid p {
-    max-width: none;
-    font-size: 26px;
-  }
-  .rm-quote-grid figcaption {
-    border: 0;
-    padding-top: 0;
-    margin-top: 12px;
-  }
-  .rm-quote-grid figcaption br {
-    display: none;
   }
   .rm-jack {
     grid-template-columns: 1fr;
@@ -1271,23 +1204,6 @@
 }
 
 /* Featured client film: editorial premiere. */
-.testimonial-premiere {
-  border-top: 1px solid var(--rm-line);
-}
-.testimonial-premiere > .rm-section {
-  padding-bottom: 36px;
-}
-.testimonial-premiere .rm-section-heading {
-  align-items: end;
-  gap: 28px;
-  margin-bottom: 32px;
-}
-.testimonial-premiere .rm-text-link {
-  flex-shrink: 0;
-}
-.testimonial-premiere h2 {
-  font-size: clamp(40px, 5vw, 72px);
-}
 .testimonial-film {
   margin: 0;
 }
@@ -1354,162 +1270,12 @@
 .testimonial-film figcaption a:hover {
   text-decoration: underline;
 }
-.testimonial-premiere__quote {
-  background: var(--pale);
-  padding-block: 40px;
-}
-.testimonial-premiere__quote blockquote {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(32px, 3.8vw, 54px);
-  font-style: italic;
-  line-height: 1.2;
-  color: var(--rm-blue);
-}
-.testimonial-premiere__quote figcaption {
-  margin-top: 18px;
-  color: var(--rm-muted);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-}
 @media (max-width: 760px) {
-  .testimonial-premiere .rm-section-heading {
-    align-items: start;
-  }
   .testimonial-film__play {
     width: 60px;
     height: 60px;
   }
-  .testimonial-premiere__quote {
-    padding-block: 32px;
-  }
-}
-
-/* Compact featured film with two individual stories. */
-.testimonial-premiere .rm-section-heading {
-  margin-bottom: 0;
-}
-.testimonial-premiere__band {
-  background: var(--pale);
-  padding-block: 48px;
-}
-.testimonial-premiere__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
-  gap: 52px;
-  align-items: start;
-}
-.testimonial-premiere__list {
-  display: grid;
-  gap: 28px;
-}
-.testimonial-preview {
-  display: grid;
-  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
-  gap: 28px;
-  align-items: center;
-}
-.testimonial-preview + .testimonial-preview {
-  border-top: 1px solid var(--rm-line);
-  padding-top: 28px;
-}
-.testimonial-preview__media {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: var(--rm-ink);
-}
-.testimonial-preview__media button {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-}
-.testimonial-preview__media img {
-  object-fit: cover;
-  object-position: center 35%;
-}
-.testimonial-preview__media video {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-  object-fit: contain;
-}
-.testimonial-preview__play {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--rm-blue);
-  color: white;
-  border: 1px solid white;
-}
-.testimonial-preview h3 {
-  font-size: 32px;
-  line-height: 1.1;
-}
-.testimonial-preview p {
-  color: var(--rm-muted);
-  font-size: 15px;
-  margin-top: 8px;
-}
-.testimonial-preview .rm-text-link {
-  margin-top: 22px;
-  cursor: pointer;
-  background: transparent;
-}
-.testimonial-preview button:focus-visible {
-  outline: 3px solid var(--rm-blue);
-  outline-offset: 4px;
-}
-.testimonial-premiere .testimonial-film__play {
-  width: 64px;
-  height: 64px;
-}
-.testimonial-premiere .testimonial-film figcaption h3 {
-  font-size: clamp(26px, 2.5vw, 36px);
 }
 .testimonial-film figcaption .rm-eyebrow {
   margin-bottom: 12px;
-}
-.testimonial-premiere__quote {
-  background: white;
-  text-align: center;
-  padding-block: 56px;
-}
-@media (max-width: 1100px) {
-  .testimonial-premiere__grid {
-    gap: 32px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .testimonial-preview {
-    gap: 18px;
-    grid-template-columns: 45% minmax(0, 1fr);
-  }
-  .testimonial-preview h3 {
-    font-size: 26px;
-  }
-  .testimonial-preview .rm-text-link {
-    margin-top: 12px;
-  }
-}
-@media (max-width: 760px) {
-  .testimonial-premiere__grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-  .testimonial-premiere__band {
-    padding-block: 32px;
-  }
-  .testimonial-preview {
-    grid-template-columns: 44% minmax(0, 1fr);
-  }
-  .testimonial-premiere__quote {
-    padding-block: 36px;
-  }
 }

@@ -1,13 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Plus, Quote } from "lucide-react";
-import {
-  clientQuotes,
-  clientVideos,
-  testimonialSource,
-} from "@/data/client-stories";
-import { ClientStoryPreview } from "@/components/site/client-story-preview";
-import { TestimonialFilm } from "@/components/site/testimonial-film";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { roadmapBenefits, roadmapQuestions } from "@/data/roadmap";
 
 export function RoadmapHero({ detail = false }: { detail?: boolean }) {
@@ -86,42 +79,6 @@ export function RoadmapHero({ detail = false }: { detail?: boolean }) {
   );
 }
 
-export function VideoTestimonials() {
-  return (
-    <section
-      className="testimonial-premiere"
-      id="stories"
-      aria-labelledby="stories-title"
-    >
-      <div className="rm-container rm-section">
-        <p className="rm-eyebrow">CLIENT PERSPECTIVES</p>
-        <div className="rm-section-heading">
-          <h2 id="stories-title">Hear it in their own words.</h2>
-          <Link className="rm-text-link" href="/success-stories">
-            See more testimonials <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-      <div className="testimonial-premiere__band">
-        <div className="rm-container testimonial-premiere__grid">
-          <TestimonialFilm />
-          <div className="testimonial-premiere__list">
-            {clientVideos.slice(0, 2).map((story) => (
-              <ClientStoryPreview key={story.slug} story={story} />
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="testimonial-premiere__quote">
-        <figure className="rm-container">
-          <blockquote>“{clientQuotes[0].quote}”</blockquote>
-          <figcaption>{clientQuotes[0].name}</figcaption>
-        </figure>
-      </div>
-    </section>
-  );
-}
-
 export function RoadmapValue() {
   return (
     <section
@@ -165,6 +122,11 @@ export function RoadmapDocument() {
             Your personalized written Roadmap brings your strengths and
             priorities into focus—a reference for the decisions ahead.
           </p>
+          <p id="stories">
+            <Link className="rm-text-link" href="/success-stories">
+              View Client Stories <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </p>
         </div>
         <figure>
           <Image
@@ -178,37 +140,6 @@ export function RoadmapDocument() {
             Illustrative document concept · Format to be confirmed
           </figcaption>
         </figure>
-      </div>
-    </section>
-  );
-}
-
-export function TextTestimonials() {
-  return (
-    <section
-      className="rm-container rm-section rm-quotes"
-      aria-labelledby="quotes-title"
-    >
-      <div className="rm-section-heading">
-        <h2 id="quotes-title">Client perspectives</h2>
-        <p className="rm-status">Excerpts from published client feedback</p>
-      </div>
-      <div className="rm-quote-grid">
-        {clientQuotes.map((item) => (
-          <figure key={item.name}>
-            <Quote size={35} strokeWidth={1.2} aria-hidden="true" />
-            <div>
-              <blockquote>
-                <p>“{item.quote}”</p>
-              </blockquote>
-              <figcaption>
-                {item.name}
-                <br />
-                <a href={testimonialSource}>Read the original</a>
-              </figcaption>
-            </div>
-          </figure>
-        ))}
       </div>
     </section>
   );

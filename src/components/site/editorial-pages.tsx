@@ -531,22 +531,6 @@ export function RoadmapPage() {
         </div>
       </section>
       <RoadmapDocument />
-      <section className="rm-container rm-section roadmap-proof">
-        <div>
-          <p className="rm-eyebrow">A client’s perspective</p>
-          <h2>
-            Hear what it meant
-            <br />
-            to someone else.
-          </h2>
-          <p>Mohnish Pabrai shares his experience with The Roadmap.</p>
-          <Link className="rm-text-link" href="/success-stories">
-            Explore all client stories{" "}
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
-        <ClientVideo story={clientVideos[0]} />
-      </section>
       <section className="investment-band" id="investment">
         <div className="rm-container rm-section editorial-split">
           <div>

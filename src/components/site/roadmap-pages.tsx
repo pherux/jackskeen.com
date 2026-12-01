@@ -3,10 +3,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import {
   RoadmapHero,
-  VideoTestimonials,
   RoadmapValue,
   RoadmapDocument,
-  TextTestimonials,
   MeetJack,
   RoadmapFaq,
   RoadmapCta,
@@ -31,10 +29,8 @@ export function RoadmapHome({ detail = false }: { detail?: boolean }) {
   return (
     <Frame>
       <RoadmapHero detail={detail} />
-      <VideoTestimonials />
       <RoadmapValue />
       <RoadmapDocument />
-      <TextTestimonials />
       <MeetJack />
       <RoadmapFaq />
       <RoadmapCta />
