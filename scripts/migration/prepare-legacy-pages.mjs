@@ -9,19 +9,6 @@ const source = JSON.parse(
   await readFile(".migration-cache/wordpress-public-export.json", "utf8"),
 );
 const pages = source.types.find((type) => type.type === "page").records;
-const crawl = JSON.parse(
-  await readFile(".migration-cache/page-fetch-results.json", "utf8"),
-);
-const inventory = JSON.parse(
-  await readFile("docs/migration/migration-inventory.json", "utf8"),
-);
-const testimonialPaths = crawl
-  .filter((entry) =>
-    /^\/testimonials\/[^/]+\/?$/.test(new URL(entry.candidate.url).pathname),
-  )
-  .map((entry) =>
-    new URL(entry.candidate.url).pathname.replace(/^\/|\/$/g, ""),
-  );
 const slugs = [
   "community",
   "purpose",
@@ -35,31 +22,11 @@ const slugs = [
   "executive-coaching",
   "roadmap-essentials",
   "the-civility-essays",
-  ...testimonialPaths,
 ];
 await mkdir("public/images/legacy", { recursive: true });
 const output = [];
 for (const slug of slugs) {
-  let record = pages.find((page) => page.slug === slug);
-  if (slug.startsWith("testimonials")) {
-    const entry = crawl.find(
-      (entry) => new URL(entry.candidate.url).pathname === `/${slug}/`,
-    );
-    const doc = cheerio.load(entry.fetchResult.body);
-    doc(".thim-social-share, .social-share").remove();
-    const title =
-      inventory
-        .find((item) => item.pathname === `/${slug}/`)
-        ?.title?.replace(/\s*[–—-]\s*Jack Skeen$/, "") || entry.pageData.title;
-    record = {
-      id: null,
-      title: { rendered: title },
-      content: { rendered: doc("main").html() },
-      date_gmt: null,
-      modified_gmt: null,
-      link: entry.candidate.url,
-    };
-  }
+  const record = pages.find((page) => page.slug === slug);
   if (!record || record.content.protected)
     throw Error(`Missing public source: ${slug}`);
   const $ = cheerio.load(record.content.rendered, null, false);

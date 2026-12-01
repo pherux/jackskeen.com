@@ -6,9 +6,9 @@
     "actionCounts": {
       "KEEP": 88,
       "UPDATE": 31,
-      "CONSOLIDATE": 20,
+      "CONSOLIDATE": 7,
       "REDIRECT": 19,
-      "REMOVE": 59,
+      "REMOVE": 72,
       "NOINDEX": 1
     },
     "manualReviewCount": 70,

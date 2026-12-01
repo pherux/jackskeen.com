@@ -809,6 +809,13 @@ function proposedContentType(contentType, pathname) {
 }
 
 function decideMigration({ contentType, pathname, status, wordCount }) {
+  if (/^\/testimonials\/[^/]+\/$/.test(pathname)) {
+    return {
+      action: "REMOVE",
+      newUrl: "",
+      reason: "Retired individual book endorsement with no equivalent page.",
+    };
+  }
   if (status === 404 || status === 410) {
     return {
       action: "REMOVE",
