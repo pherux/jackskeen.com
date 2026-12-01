@@ -355,7 +355,7 @@ export function ClientStoriesPage() {
         </h2>
         <div className="editorial-prose">
           <p>
-            Meet 16 Roadmap graduates in conversation with Jack. Explore the
+            Meet Roadmap graduates in conversation with Jack. Explore the
             choices, natural gifts, and new perspectives behind their stories.
           </p>
           <Link className="rm-button" href="/inside-the-circle">
