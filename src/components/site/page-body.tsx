@@ -174,31 +174,10 @@ function RoadmapResults() {
           description="The Roadmap is designed to bring greater understanding to strengths, priorities, recurring tensions, and possible directions. What each person does with that clarity remains their own work and choice."
         />
         <div className="editorial-statement__aside">
-          <p className="page-eyebrow">Evidence standard</p>
-          <p>
-            No quote, identity, organization, outcome, or media appears until
-            exact attribution and usage rights are approved.
-          </p>
+          <Link className="rm-text-link" href="/success-stories">
+            View Client Stories
+          </Link>
         </div>
-      </section>
-      <PlaceholderPanel
-        eyebrow="Featured story"
-        title="A client story will appear here when its exact words and context are approved."
-        items={[
-          "Exact quote or transcript",
-          "Approved name, role, and organization",
-          "Relevant engagement and context",
-          "Image or video usage permission",
-        ]}
-      />
-      <section className="route-directory section-shell">
-        <SectionHeading
-          eyebrow="More perspectives"
-          title="More client perspectives will follow."
-        />
-        <p className="empty-state">
-          Client records are awaiting attribution and publication permission.
-        </p>
       </section>
     </>
   );

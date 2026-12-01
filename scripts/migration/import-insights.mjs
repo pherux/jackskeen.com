@@ -228,6 +228,18 @@ function cleanBody(html, slug) {
     )
       node.wrapInner('<a href="/start"></a>');
   });
+  if (slug === "finding-your-power") {
+    const endorsement =
+      "and regularly credits his “Owner’s Manual” as one of the most significant influences in his success.";
+    $("p").each((_, element) => {
+      const paragraph = $(element);
+      if (paragraph.find('a[href*="/status/1613234028823597056"]').length) {
+        paragraph.html('<a href="/success-stories">View Client Stories</a>');
+      } else if (paragraph.text().includes(endorsement)) {
+        paragraph.html(paragraph.html().replace(` ${endorsement}`, "."));
+      }
+    });
+  }
   let previousHeading = 1;
   $("h2,h3,h4").each((i, element) => {
     const level = Math.min(

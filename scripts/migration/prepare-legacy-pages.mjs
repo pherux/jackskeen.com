@@ -133,6 +133,15 @@ for (const slug of slugs) {
     if (!$(node).attr("href") || !$(node).text().trim())
       $(node).replaceWith($(node).html() || "");
   });
+  if (slug === "roadmap-essentials") {
+    const heading = $("h2,h3,h4").filter(
+      (_, node) => $(node).text().trim() === "Client Testimonials",
+    );
+    heading.next('a[href="/success-stories"]').remove();
+    heading.replaceWith(
+      '<p><a href="/success-stories">View Client Stories</a></p>',
+    );
+  }
   const html = $.html().replace(/\[optin-monster-inline[^\]]*\]/g, "");
   const text = $.text().replace(/\s+/g, " ").trim();
   const pathname = ["executive-coaching", "roadmap-essentials"].includes(slug)
