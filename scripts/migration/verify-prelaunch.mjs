@@ -63,8 +63,20 @@ try {
       : entry.migrationAction === "REMOVE"
         ? 404
         : 200;
-    assert.equal(response.status, expected, `Legacy URL ${path}`);
-    const html = await response.text();
+    const slashVariant = expected === 200 && path !== "/" && path.endsWith("/");
+    assert.equal(
+      response.status,
+      slashVariant ? 301 : expected,
+      `Legacy URL ${path}`,
+    );
+    let page = response;
+    if (slashVariant) {
+      const target = new URL(response.headers.get("location"), base);
+      assert.equal(target.href, base + path.slice(0, -1), path);
+      page = await fetch(target, { redirect: "manual" });
+      assert.equal(page.status, 200, target.href);
+    }
+    const html = await page.text();
     const $ = cheerio.load(html);
     const robots = $("meta[name=robots]")
       .map((i, e) => $(e).attr("content"))
@@ -108,6 +120,16 @@ try {
     assert.equal(response.status, 404, `Hard 404 required: ${path}`);
     assert((await response.text()).includes("noindex"));
   }
+  const missing = cheerio.load(
+    await (await fetch(base + "/not-a-real-launch-audit-page/")).text(),
+  );
+  assert.equal(missing("link[rel=canonical]").length, 0);
+  assert.deepEqual(
+    missing("meta[name=robots]")
+      .map((_, tag) => missing(tag).attr("content"))
+      .get(),
+    ["noindex"],
+  );
   const robots = await (await fetch(base + "/robots.txt")).text();
   assert.equal(robots.includes("Disallow: /\n"), !indexable);
   const sitemap = await (await fetch(base + "/sitemap.xml")).text();
@@ -125,6 +147,17 @@ try {
     const $ = cheerio.load(await response.text());
     assert(!$("meta[name=robots]").attr("content")?.includes("noindex"), url);
     assert.equal($("link[rel=canonical]").attr("href"), url.replace(/\/$/, ""));
+    if (new URL(url).pathname !== "/") {
+      const slashVariant = await fetch(base + new URL(url).pathname + "/", {
+        redirect: "manual",
+      });
+      assert.equal(slashVariant.status, 301, url);
+      assert.equal(
+        new URL(slashVariant.headers.get("location"), base).href,
+        base + new URL(url).pathname,
+        url,
+      );
+    }
     assert(
       $("title").text() && $("meta[name=description]").attr("content"),
       url,

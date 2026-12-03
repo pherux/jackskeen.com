@@ -3,7 +3,7 @@ import { Inter, Libre_Caslon_Display } from "next/font/google";
 
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { SanityPreviewRuntime } from "@/components/sanity/preview-runtime";
-import { pageRobots } from "@/lib/indexing";
+import { canonicalOrigin } from "@/lib/indexing";
 import "./globals.css";
 import "./roadmap.css";
 import "./editorial-pages.css";
@@ -30,15 +30,13 @@ const analyticsEnabled =
   /^G-[A-Z0-9]+$/.test(gaMeasurementId);
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jackskeen.com"),
+  metadataBase: new URL(canonicalOrigin),
   title: {
     default: "Jack Skeen | Executive Coaching",
     template: "%s | Jack Skeen",
   },
   description:
     "Jack helps accomplished leaders understand their unique strengths, purpose, and next chapter.",
-  alternates: { canonical: "/" },
-  robots: pageRobots(),
 };
 
 export default function RootLayout({

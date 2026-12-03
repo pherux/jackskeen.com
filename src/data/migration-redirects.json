@@ -58,5 +58,15 @@
     "source": "/testimonials/page/2",
     "destination": "/success-stories",
     "statusCode": 301
+  },
+  {
+    "source": "/images/legacy/03b890ce8747674e.webp-0",
+    "destination": "/images/legacy/03b890ce8747674e.webp",
+    "statusCode": 301
+  },
+  {
+    "source": "/images/legacy/8c004cadfe385078.webp-0",
+    "destination": "/images/legacy/8c004cadfe385078.webp",
+    "statusCode": 301
   }
 ]
