@@ -12,13 +12,15 @@ export function LegacyPage({ page }: { page: (typeof pages)[number] }) {
           <h1>{page.title}</h1>
         </header>
         <div className="insight-reading">
-          {page.deferredSignup && (
+          {page.pathname === "/community" ? (
+            <p>The Circle community has closed.</p>
+          ) : page.deferredSignup ? (
             <p>
               Online signup is temporarily unavailable.{" "}
               <Link href="/contact">Contact Jack</Link> for information about
               this resource.
             </p>
-          )}
+          ) : null}
           <div
             className="insight-prose"
             dangerouslySetInnerHTML={{ __html: page.bodyHtml }}
