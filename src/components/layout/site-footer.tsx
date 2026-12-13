@@ -15,7 +15,7 @@ const socialProfiles = [
   { name: "Instagram", href: "https://www.instagram.com/drjackskeen/" },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ roadmap = false }: { roadmap?: boolean }) {
   return (
     <footer className="brand-footer">
       <div className="rm-container">
@@ -26,11 +26,11 @@ export function SiteFooter() {
                 src="/brand/jack-skeen-original.png"
                 alt="Jack Skeen Executive Coaching"
                 width={1200}
-                height={199}
+                height={200}
                 sizes="(max-width: 760px) 230px, 235px"
               />
             </Link>
-            <p>A more meaningful next chapter.</p>
+            {!roadmap && <p>A more meaningful next chapter.</p>}
           </div>
           <nav aria-label="Footer navigation">
             <Link href="/roadmap">The Roadmap</Link>

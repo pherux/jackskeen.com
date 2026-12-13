@@ -389,7 +389,7 @@ export const sitePages: PageSpec[] = [
     eyebrow: "Start Your Roadmap",
     title: "Start Your Roadmap",
     description:
-      "Tell us what you want to understand more clearly and why The Roadmap feels relevant to this point in your life or work.",
+      "Book a free 15-minute discovery call with Dr. Jack Skeen to discuss your decision and find out if The Roadmap is right for you.",
     kind: "form",
     sections: [],
   },

@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
-const links = [
+const siteLinks = [
   ["The Roadmap", "/roadmap"],
   ["Client Stories", "/success-stories"],
   ["Inside the Circle", "/inside-the-circle"],
@@ -14,8 +14,24 @@ const links = [
   ["Meet Jack", "/about"],
 ] as const;
 
-export function SiteHeader() {
+const roadmapLinks = [
+  ["The Roadmap", "/#value"],
+  ["Client Stories", "/#stories"],
+  ["Meet Jack", "/#jack"],
+  ["Insights", "/insights"],
+] as const;
+
+export function SiteHeader({
+  variant = "default",
+}: {
+  variant?: "default" | "landing" | "booking";
+}) {
   const pathname = usePathname();
+  const branded = variant !== "default";
+  const links = branded ? roadmapLinks : siteLinks;
+  const booking = variant === "booking";
+  const action = booking ? "Contact Jack" : "Start Your Roadmap";
+  const destination = booking ? "/contact" : "/start";
   const menu = useRef<HTMLDetailsElement>(null);
   function closeMenu() {
     if (menu.current) menu.current.open = false;
@@ -35,7 +51,7 @@ export function SiteHeader() {
             src="/brand/jack-skeen-original.png"
             alt="Jack Skeen Executive Coaching"
             width={1200}
-            height={199}
+            height={200}
             sizes="(max-width: 370px) 180px, (max-width: 760px) 205px, (max-width: 1100px) 215px, 290px"
             priority
           />
@@ -51,8 +67,8 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link className="rm-button brand-header__cta" href="/start">
-          Start Your Roadmap
+        <Link className="rm-button brand-header__cta" href={destination}>
+          {action} {branded && <ArrowUpRight size={16} aria-hidden="true" />}
         </Link>
         <details
           ref={menu}
@@ -79,8 +95,8 @@ export function SiteHeader() {
                 {label}
               </Link>
             ))}
-            <Link className="rm-button" href="/start">
-              Start Your Roadmap
+            <Link className="rm-button" href={destination}>
+              {action}
             </Link>
           </nav>
         </details>

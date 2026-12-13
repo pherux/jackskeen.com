@@ -6,6 +6,7 @@ import { TestimonialFilm } from "@/components/site/testimonial-film";
 import { TestimonialWall } from "@/components/site/testimonial-wall";
 import { ClientVideo } from "@/components/site/client-video";
 import { roadmapContact } from "@/data/roadmap";
+import { roadmapPrice } from "@/data/roadmap-faq";
 import {
   RoadmapCta,
   RoadmapDocument,
@@ -548,7 +549,7 @@ export function RoadmapPage() {
           </div>
           <div className="investment-details">
             <p className="investment-price">
-              $15,000 <span>USD</span>
+              {roadmapPrice} <span>USD</span>
             </p>
             <p>Personalized Roadmap with Dr. Jack Skeen.</p>
             <p className="investment-note">

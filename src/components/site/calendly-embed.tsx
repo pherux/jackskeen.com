@@ -47,7 +47,7 @@ export function CalendlyEmbed({ contact = false }: { contact?: boolean }) {
       return;
 
     calendly.initInlineWidget({
-      url: `${roadmapContact.scheduler}?primary_color=0058a0&text_color=172c42`,
+      url: `${roadmapContact.scheduler}?primary_color=0058a0&text_color=172c42${contact ? "" : "&hide_event_type_details=1"}`,
       parentElement,
     });
     const frame = parentElement.querySelector("iframe");
@@ -66,14 +66,17 @@ export function CalendlyEmbed({ contact = false }: { contact?: boolean }) {
     >
       <div className={contact ? "sr-only" : "rm-scheduling-heading"}>
         <p className="rm-eyebrow">
-          {contact ? "Jack’s calendar" : "Start your Roadmap"}
+          {contact ? "Jack's calendar" : "Roadmap discovery call"}
         </p>
         <Heading id="scheduling-title">
           {contact
             ? "Choose a time that works for you."
-            : "Find a time to talk with Jack."}
+            : "Book a free call with Jack."}
         </Heading>
-        <p>Choose an available time below to schedule a call with Jack.</p>
+        <p>
+          Choose a time for a 15-minute conversation about the decision you’re
+          facing and whether The Roadmap can help.
+        </p>
       </div>
       {failed ? (
         <p role="status">

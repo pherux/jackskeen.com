@@ -1,17 +1,10 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import {
-  RoadmapHero,
-  RoadmapValue,
-  RoadmapDocument,
-  MeetJack,
-  RoadmapFaq,
-  RoadmapCta,
-} from "@/components/sections/roadmap-sections";
+import { RoadmapFaq } from "@/components/sections/roadmap-sections";
+import { RoadmapFrame } from "@/components/roadmap/roadmap-frame";
 import { roadmapContact } from "@/data/roadmap";
 import { CalendlyEmbed } from "@/components/site/calendly-embed";
-import { NewsletterSection } from "@/components/sections/newsletter-section";
 
 export function Frame({ children }: { children: ReactNode }) {
   return (
@@ -25,24 +18,10 @@ export function Frame({ children }: { children: ReactNode }) {
   );
 }
 
-export function RoadmapHome({ detail = false }: { detail?: boolean }) {
-  return (
-    <Frame>
-      <RoadmapHero detail={detail} />
-      <RoadmapValue />
-      <RoadmapDocument />
-      <MeetJack />
-      <RoadmapFaq />
-      <RoadmapCta />
-      <NewsletterSection />
-    </Frame>
-  );
-}
-
 export function StartRoadmapPage({ contact = false }: { contact?: boolean }) {
   if (!contact) {
     return (
-      <Frame>
+      <RoadmapFrame booking>
         <CalendlyEmbed />
         <section
           className="rm-container rm-start-contact"
@@ -66,7 +45,7 @@ export function StartRoadmapPage({ contact = false }: { contact?: boolean }) {
           </div>
         </section>
         <RoadmapFaq />
-      </Frame>
+      </RoadmapFrame>
     );
   }
 
