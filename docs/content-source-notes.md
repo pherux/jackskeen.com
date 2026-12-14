@@ -45,3 +45,12 @@ The source site lists $15,000 in both Roadmap and FAQ pages. The new page displa
 - Checked native video playback, caption-track availability, FAQ keyboard expansion, page-section links, mobile overflow, canonical/metadata output and redirect status.
 - This supersedes the previous report's note that the homepage and Client Stories proof slots are awaiting content: those slots now use published source material.
 - Unrelated article/CMS migration and legal-content work remain separate launch tasks. No public deployment performed.
+
+## Homepage Roadmap example and company carousel, December 14, 2026
+
+The founder considering a sale is a fictional example of how the interview process can inform a decision. The homepage labels it as an example and uses an original watercolor illustration. The questions and observations are editorial copy. No client report or testimonial was used.
+
+The expanded list comes from the site owner's December 14 brief. Repeated entries for Verizon, ServiceMaster and Anthony Marano Company appear once each. The carousel uses local copies of the following additional logos.
+
+- Wikimedia Commons supplied [Google](https://commons.wikimedia.org/wiki/File:Google_2026_logo.svg), [Amazon](https://commons.wikimedia.org/wiki/File:Amazon_2024.svg), [Kraft Foods](https://commons.wikimedia.org/wiki/File:Kraft_logo.svg), [Coors](https://commons.wikimedia.org/wiki/File:Coors_logo.svg), [Five Below](https://commons.wikimedia.org/wiki/File:Five_Below_logo.svg), [Qwest](https://commons.wikimedia.org/wiki/File:Qwest.svg), [Ameritech](https://commons.wikimedia.org/wiki/File:Ameritech_Logo_-_1993.svg) and [Cohen & Steers](https://commons.wikimedia.org/wiki/File:Cohen_%26_Steers.svg).
+- The other logos come from [Franklin Templeton](https://www.franklintempleton.com/), [State Street Investment Management](https://www.ssga.com/us/en/individual), [YPO](https://www.ypo.org/), [Vistage](https://vistage.com/), [SHRM](https://www.shrm.org/), [Standard Life](https://www.standardlife.co.uk/), [Sands Capital](https://www.sandscapital.com/), [Acadian](https://www.acadian-asset.com/), [Avoya Travel](https://www.avoyatravel.com/), [Anthony Marano Company](https://www.anthonymarano.com/), [SullivanCotter](https://sullivancotter.com/), [Whiteford, Taylor & Preston](https://www.whitefordlaw.com/) and [SMEI](https://smei.org/).

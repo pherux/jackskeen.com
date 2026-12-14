@@ -1,0 +1,98 @@
+.companies {
+  padding-block: 24px 28px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.companies p {
+  margin: 0 0 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.7;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.track {
+  --slot: clamp(164px, 13vw, 200px);
+  --pace: 4.5s;
+  display: flex;
+  width: min(100%, 1560px);
+  margin: 0 auto;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  list-style: none;
+}
+.track:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+.track li {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--slot);
+  height: 52px;
+  user-select: none;
+}
+.track img {
+  max-width: 82%;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    display: grid;
+    grid-template-columns: var(--slot);
+    overflow: clip;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 4%,
+      black 96%,
+      transparent
+    );
+  }
+  .track:active {
+    cursor: grabbing;
+  }
+  .track li {
+    grid-area: 1 / 1;
+    /* Space the logos one slot apart, with a small inset for the first.
+       Extra laps keep the delay negative when dragging backwards. */
+    animation: travel calc(var(--count) * var(--pace)) linear infinite;
+    animation-delay: calc(
+      (var(--index) + 1.2 - 3 * var(--count) - var(--offset, 0)) * var(--pace)
+    );
+  }
+  .track:is(:active, :focus-visible, [data-offscreen]) li {
+    animation-play-state: paused;
+  }
+}
+@media (hover: hover) {
+  .track:hover li {
+    animation-play-state: paused;
+  }
+}
+@keyframes travel {
+  from {
+    transform: translateX(calc((var(--count) - 1) * 100%));
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@media (max-width: 760px) {
+  .companies {
+    padding-block: 20px 22px;
+  }
+  .companies p {
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+  .track {
+    --slot: 148px;
+  }
+}

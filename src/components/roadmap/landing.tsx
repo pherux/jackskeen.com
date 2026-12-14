@@ -7,6 +7,7 @@ import { getLegacyArticles } from "@/lib/content-catalog";
 import { podcastEpisodes, episodePath } from "@/data/podcast";
 import { ClientFilm } from "./client-film";
 import { ClientStories } from "./client-stories";
+import { CompanyCarousel } from "./company-carousel";
 import compass from "@/app/icon.png";
 import { RoadmapFrame } from "./roadmap-frame";
 import styles from "./landing.module.css";
@@ -65,33 +66,6 @@ function RoadmapHero() {
   );
 }
 
-function Companies() {
-  return (
-    <div className={styles.companies}>
-      <div className={styles.shell}>
-        <p>
-          Jack has coached <br />
-          leaders at
-        </p>
-        <Image src="/brand/verizon.svg" alt="Verizon" width={126} height={28} />
-        <Image
-          src="/brand/motorola.svg"
-          alt="Motorola"
-          width={162}
-          height={37}
-        />
-        <Image
-          src="/brand/servicemaster.svg"
-          alt="ServiceMaster"
-          width={189}
-          height={25}
-        />
-        <Image src="/brand/rrd.svg" alt="RR Donnelley" width={52} height={52} />
-      </div>
-    </div>
-  );
-}
-
 const steps = [
   [
     "Get an outside perspective",
@@ -106,6 +80,38 @@ const steps = [
     "Jack writes your personal Roadmap. It names your strengths, blind spots and ideal working conditions so you can judge a new role, a business exit or a change of pace on your own terms.",
   ],
 ] as const;
+
+function RoadmapExample() {
+  return (
+    <figure id="document-title" className={styles.example}>
+      <figcaption>
+        <Image src={compass} width={32} height={32} alt="" />
+        The Roadmap
+        <span>Example</span>
+      </figcaption>
+      <Image
+        src="/images/roadmap-coastal-drive.webp"
+        alt=""
+        width={1352}
+        height={520}
+        sizes="(max-width: 760px) 90vw, (max-width: 1440px) 38vw, 540px"
+      />
+      <div className={styles.exampleBody}>
+        <h3>Should I sell my company?</h3>
+        <p>
+          When your team describes you at your best, you’re at a whiteboard with
+          a customer, working through a problem together. You lose track of time
+          in those conversations. In the weekly operations meeting, you watch
+          the clock.
+        </p>
+        <p className={styles.exampleQuestion}>
+          <span>A different question</span>
+          <em>If someone else ran operations, would you still want to sell?</em>
+        </p>
+      </div>
+    </figure>
+  );
+}
 
 function Process() {
   return (
@@ -141,16 +147,7 @@ function Process() {
           </Link>
         </div>
       </div>
-      <figure id="document-title">
-        <Image
-          src="/images/roadmap-report-concept.png"
-          alt="Illustration of a personalized Roadmap report with its blue cover and inside pages"
-          width={1448}
-          height={1086}
-          sizes="(max-width: 760px) 90vw, (max-width: 1400px) 40vw, 540px"
-        />
-        <figcaption>The Roadmap · Illustrative cover design</figcaption>
-      </figure>
+      <RoadmapExample />
     </section>
   );
 }
@@ -252,7 +249,7 @@ export function RoadmapHome() {
   return (
     <RoadmapFrame>
       <RoadmapHero />
-      <Companies />
+      <CompanyCarousel />
       <Process />
       <ClientStories />
       <MeetJack />
