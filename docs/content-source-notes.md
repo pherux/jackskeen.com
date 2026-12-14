@@ -46,9 +46,17 @@ The source site lists $15,000 in both Roadmap and FAQ pages. The new page displa
 - This supersedes the previous report's note that the homepage and Client Stories proof slots are awaiting content: those slots now use published source material.
 - Unrelated article/CMS migration and legal-content work remain separate launch tasks. No public deployment performed.
 
-## Homepage Roadmap example and company carousel, December 14, 2026
+## Roadmap homepage and booking flow, December 13, 2026
 
-The founder considering a sale is a fictional example of how the interview process can inform a decision. The homepage labels it as an example and uses an original watercolor illustration. The questions and observations are editorial copy. No client report or testimonial was used.
+The new homepage brief supersedes September's decision to omit the process on the homepage and shared FAQ. [Jack's description of The Roadmap](https://www.linkedin.com/posts/jackskeen_executives-often-ask-me-what-happens-during-activity-7412153099722698753-d6qN) supports the two assessments, five or six confidential interviews, private sessions and written report. [The Roadmap](https://jackskeen.com/roadmap) gives the fee and payment options. [Jack's calendar](https://calendly.com/jackskeen/roadmap-discovery) is the source for the free 15-minute call.
+
+The three homepage testimonials use excerpts from the recordings and captions above. An ellipsis marks a filler word omitted from Mohnish Pabrai’s recording. The [client film](https://www.youtube.com/watch?v=HWSykOKNGog) is the original compilation. The morning coastal landscape is new, and the blue report mockup is labeled as an illustration. The header and footer use the original wide logo. The site icon uses the compass from that same logo.
+
+[Jack's biography](https://jackskeen.com/about) identifies organizations where he has coached leaders. The logos identify those organizations without claiming endorsements. Source artwork from Wikimedia Commons includes [Verizon](https://commons.wikimedia.org/wiki/File:Verizon_2015_logo_-vector.svg), [Motorola](https://commons.wikimedia.org/wiki/File:Motorola_new_logo.svg), [ServiceMaster](https://commons.wikimedia.org/wiki/File:ServiceMaster_logo.svg) and [RR Donnelley](https://commons.wikimedia.org/wiki/File:RR_Donnelley_logo.svg).
+
+## Homepage Roadmap examples and company carousel, December 14, 2026
+
+The three examples explore selling a business, taking a promotion and retiring. Each pairs a fictional scenario written for the homepage with an original watercolor illustration. No client reports or testimonials were used.
 
 The expanded list comes from the site owner's December 14 brief. Repeated entries for Verizon, ServiceMaster and Anthony Marano Company appear once each. The carousel uses local copies of the following additional logos.
 

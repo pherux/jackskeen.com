@@ -8,6 +8,7 @@ import { podcastEpisodes, episodePath } from "@/data/podcast";
 import { ClientFilm } from "./client-film";
 import { ClientStories } from "./client-stories";
 import { CompanyCarousel } from "./company-carousel";
+import { RoadmapExamples } from "./roadmap-examples";
 import compass from "@/app/icon.png";
 import { RoadmapFrame } from "./roadmap-frame";
 import styles from "./landing.module.css";
@@ -81,38 +82,6 @@ const steps = [
   ],
 ] as const;
 
-function RoadmapExample() {
-  return (
-    <figure id="document-title" className={styles.example}>
-      <figcaption>
-        <Image src={compass} width={32} height={32} alt="" />
-        The Roadmap
-        <span>Example</span>
-      </figcaption>
-      <Image
-        src="/images/roadmap-coastal-drive.webp"
-        alt=""
-        width={1352}
-        height={520}
-        sizes="(max-width: 760px) 90vw, (max-width: 1440px) 38vw, 540px"
-      />
-      <div className={styles.exampleBody}>
-        <h3>Should I sell my company?</h3>
-        <p>
-          When your team describes you at your best, you’re at a whiteboard with
-          a customer, working through a problem together. You lose track of time
-          in those conversations. In the weekly operations meeting, you watch
-          the clock.
-        </p>
-        <p className={styles.exampleQuestion}>
-          <span>A different question</span>
-          <em>If someone else ran operations, would you still want to sell?</em>
-        </p>
-      </div>
-    </figure>
-  );
-}
-
 function Process() {
   return (
     <section
@@ -147,7 +116,7 @@ function Process() {
           </Link>
         </div>
       </div>
-      <RoadmapExample />
+      <RoadmapExamples />
     </section>
   );
 }
