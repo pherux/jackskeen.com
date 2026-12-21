@@ -114,3 +114,10 @@ A task is not complete until:
 7. SEO implications are checked.
 8. Acceptance criteria are satisfied.
 9. Any new environment variable or setup step is documented.
+
+## Large files and public media for jackskeen.com
+
+- Upload large files for this project to Cloudflare R2 in the `jackskeen-media` bucket. Keep videos, audio, ZIP archives, large PDFs and downloadable campaign assets out of Git, Next.js public folders, Vercel Blob and Vercel builds. Store each guest kit's covers, captions and clips together in R2. Keep the site on Vercel and full episode playback on YouTube.
+- Use authenticated uploads to a unique key such as `<guest-or-campaign-slug>/<filename>`. Prefer versioned filenames for replacements. Never expose credentials or enable public writes. Only serve approved public assets. Keep raw recordings and confidential material private.
+- Serve files through the read-only `jackskeen-media` Worker at `https://jackskeen-media.fernando1300.workers.dev/<key>`. The initial Worker allows only Jay Yang's path and MP4, JPG, TXT and ZIP files. Check its current rules and extend the allowed paths, types, MIME headers and Next.js image configuration as needed. Preserve existing URLs and byte-range playback. Use `?download=1` for attachment links and plain URLs for inline media.
+- Before switching links, compare the downloaded file's size and SHA-256 with the source. Test playback, seeking and downloads as applicable. Update guest pages, public pages, listings and social metadata together. Redirect previously shared links and verify them after an authorized deployment. If R2 is unavailable, report the blocker and keep existing links working. Do not fall back to Vercel for large files.
