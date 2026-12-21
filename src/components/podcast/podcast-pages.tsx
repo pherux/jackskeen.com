@@ -98,6 +98,7 @@ export function PodcastHub() {
         >
           <Image
             src={latest.thumbnail}
+            unoptimized={latest.thumbnail.startsWith("https://")}
             alt={`${latest.name} in conversation with Dr. Jack Skeen`}
             width={1280}
             height={720}
@@ -186,7 +187,7 @@ export function PodcastGuestPage({ episode }: { episode: PodcastEpisode }) {
               "@id": `${url}#video`,
               name: episode.title,
               description: episode.summary,
-              thumbnailUrl: origin + episode.thumbnail,
+              thumbnailUrl: new URL(episode.thumbnail, origin).href,
               uploadDate: episode.publishedAt,
               duration: `PT${episode.duration}S`,
               embedUrl: `https://www.youtube-nocookie.com/embed/${episode.id}`,

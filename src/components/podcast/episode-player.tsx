@@ -20,6 +20,7 @@ export function EpisodePlayer({ episode }: { episode: PodcastEpisode }) {
             <>
               <Image
                 src={episode.thumbnail}
+                unoptimized={episode.thumbnail.startsWith("https://")}
                 alt=""
                 fill
                 sizes="(max-width: 1200px) 100vw, 1200px"
@@ -58,6 +59,7 @@ export function EpisodePlayer({ episode }: { episode: PodcastEpisode }) {
         >
           <Image
             src={episode.thumbnail}
+            unoptimized={episode.thumbnail.startsWith("https://")}
             alt=""
             fill
             sizes="(max-width: 1200px) 100vw, 1200px"

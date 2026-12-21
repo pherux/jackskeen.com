@@ -16,6 +16,7 @@ export function EpisodeCard({ episode }: { episode: PodcastEpisode }) {
         <div className="circle-art">
           <Image
             src={episode.thumbnail}
+            unoptimized={episode.thumbnail.startsWith("https://")}
             alt=""
             width={1280}
             height={720}

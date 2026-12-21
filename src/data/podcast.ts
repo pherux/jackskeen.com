@@ -443,7 +443,7 @@ export const podcastEpisodes = [
     description: jayYang.summary,
     publishedAt: "2026-12-21",
     duration: 1439,
-    thumbnail: "/images/podcast/4Pd4FRE9uK0.jpg",
+    thumbnail: "https://jackskeen-media.fernando1300.workers.dev/jay-yang/episode-player.jpg",
     source: "https://youtu.be/4Pd4FRE9uK0",
   },
   ...archive,

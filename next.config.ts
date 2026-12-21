@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   images: {
     remotePatterns: [
+      { protocol: "https", hostname: "jackskeen-media.fernando1300.workers.dev", pathname: "/jay-yang/**" },
       { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" },
     ],
   },
@@ -52,6 +53,34 @@ const nextConfig: NextConfig = {
     canonicalPaths.delete("/");
 
     return [
+      // Preserve existing links to the original Jay Yang downloads.
+      ...[
+        "01-The-Pitch.jpg",
+        "01-The-Pitch.mp4",
+        "02-Freedom.jpg",
+        "02-Freedom.mp4",
+        "03-Stepping-Away.jpg",
+        "03-Stepping-Away.mp4",
+        "04-After-Success.jpg",
+        "04-After-Success.mp4",
+        "Captions.txt",
+        "clip1.jpg",
+        "clip2.jpg",
+        "clip3.jpg",
+        "clip4.jpg",
+        "Episode.jpg",
+        "Jay-Yang-Promo-Kit.zip",
+        "talk.jpg",
+      ].map((name) => ({
+        source: `/jay/${name}`,
+        destination: `https://jackskeen-media.fernando1300.workers.dev/jay-yang/${name}`,
+        statusCode: 307,
+      })),
+      {
+        source: "/images/podcast/4Pd4FRE9uK0.jpg",
+        destination: "https://jackskeen-media.fernando1300.workers.dev/jay-yang/episode-player.jpg",
+        statusCode: 307,
+      },
       ...routes.flatMap((route) => [
         route,
         { ...route, source: `${route.source}/` },
