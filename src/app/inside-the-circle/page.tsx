@@ -4,15 +4,15 @@ import { podcastEpisodes } from "@/data/podcast";
 import { pageRobots } from "@/lib/indexing";
 const latest = podcastEpisodes[0];
 export const metadata: Metadata = {
-  title: "Inside the Circle | Roadmap Graduate Stories",
+  title: "Inside the Circle | Conversations with Dr. Jack Skeen",
   description:
-    "Meet Roadmap graduates in conversation with Dr. Jack Skeen. Explore their perspectives on purpose, natural strengths, leadership, and life after achievement.",
+    "Join Dr. Jack Skeen and his guests for conversations on purpose, natural strengths, leadership, and life after achievement.",
   alternates: { canonical: "/inside-the-circle" },
   robots: pageRobots(),
   openGraph: {
     title: "Inside the Circle — A fuller picture of success",
     description:
-      "Candid conversations with Roadmap graduates and Dr. Jack Skeen.",
+      "Dr. Jack Skeen and his guests on purpose, leadership and life beyond achievement.",
     url: "/inside-the-circle",
     images: [
       {

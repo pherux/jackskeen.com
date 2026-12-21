@@ -45,6 +45,7 @@ const nextConfig: NextConfig = {
       ...topics.map((topic) => `/insights/topics/${topic.slug}`),
       ...podcastEpisodes.map(episodePath),
       "/inside-the-circle",
+      "/guests/jay-yang",
       "/roadmap-vault",
     ]);
     for (const { source } of routes) canonicalPaths.delete(source);

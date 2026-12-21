@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/prepare-jay-kit.cjs && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -26,6 +26,7 @@
     "test:cms-adapter": "node scripts/migration/test-cms-adapter.mjs"
   },
   "dependencies": {
+    "adm-zip": "0.6.0",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^6.11.0",
     "class-variance-authority": "^0.7.1",

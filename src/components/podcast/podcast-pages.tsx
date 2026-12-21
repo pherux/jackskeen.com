@@ -38,7 +38,7 @@ export function PodcastHub() {
               "@id": `${origin}/inside-the-circle`,
               name: "Inside the Circle",
               description:
-                "Roadmap graduate conversations with Dr. Jack Skeen about purpose, leadership, and life beyond achievement.",
+                "Conversations with Dr. Jack Skeen about purpose, leadership, and life beyond achievement.",
               mainEntity: {
                 "@type": "ItemList",
                 numberOfItems: podcastEpisodes.length,
@@ -62,7 +62,7 @@ export function PodcastHub() {
       />
       <section className="rm-container circle-hero">
         <div>
-          <p className="rm-eyebrow">The Roadmap · Graduate conversations</p>
+          <p className="rm-eyebrow">Conversations with Dr. Jack Skeen</p>
           <h1>
             Inside the Circle
             <span>
@@ -77,7 +77,7 @@ export function PodcastHub() {
             What changes when your life starts to feel more like your own?
           </p>
           <p>
-            Meet Roadmap graduates in conversation with Jack. Candid stories
+            Join Jack and his guests for candid stories
             about natural gifts, meaningful work, and the possibilities that
             open up beyond achievement.
           </p>

@@ -45,3 +45,7 @@ yarn-error.log*
 pnpm-debug.log*
 .sanity-dist/
 /.sanity/
+
+# Guest assets assembled at build time
+/public/jay/*.mp4
+/public/jay/*.zip

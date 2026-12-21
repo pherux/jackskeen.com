@@ -406,13 +406,51 @@ const stories: Story[] = [
   },
 ];
 
-export const podcastEpisodes = stories.map((story, index) => ({
+const archive = stories.map((story, index) => ({
   ...sources[index],
   ...story,
 }));
+const jayYang: Story = {
+  name: "Jay Yang",
+  slug: "jay-yang",
+  role: "Author, entrepreneur and marketing agency founder",
+  headline: "How much is enough?",
+  summary:
+    "At 15, Jay Yang wanted to earn $10,000 a month. Jack asks him how he knows when he has enough. Jay’s answer comes down to how he spends his time.",
+  story:
+    "At 15, Jay set himself a target of earning $10,000 a month online. After a year of trying different ventures, his mother asked whether he had considered working for someone who already knew how to do it. The question stung. It also led him to send a cold email that landed him an internship at beehiiv.",
+  shift:
+    "When Jay heard that Noah Kagan needed help growing his newsletter, he put together 19 slides and nine pieces of content Noah could use. He got the job. Later, with a bestselling book and a million YouTube subscribers, Noah stepped away from creating content to spend time with his family. Jay had trouble understanding the timing. Then he saw what Noah had done with the freedom he had earned. He had chosen where to spend his time.",
+  topics: ["Purpose", "Life beyond work", "Leadership"],
+  takeaways: [
+    "A small sample of your work can help someone picture what you could do together. Jay gave Noah something he could use before either of them agreed to a job.",
+    "Jay has a practical test for enough. Would earning more money change how he spends his time?",
+    "Jack asks Jay to think about the people he leads. How would he measure success if the measure were how well those people were doing?",
+  ],
+  questions: [
+    "What could you make this week that would be useful to someone you hope to work with?",
+    "If your income doubled tomorrow, what would you change about next Monday?",
+    "Who would benefit most if you gave them more of your time?",
+  ],
+};
+export const podcastEpisodes = [
+  {
+    ...jayYang,
+    episode: 18,
+    id: "4Pd4FRE9uK0",
+    title:
+      "How Much Is Enough? Jay Yang on Ambition and Purpose | Inside the Circle with Dr. Jack Skeen",
+    description: jayYang.summary,
+    publishedAt: "2026-12-21",
+    duration: 1439,
+    thumbnail: "/images/podcast/4Pd4FRE9uK0.jpg",
+    source: "https://youtu.be/4Pd4FRE9uK0",
+  },
+  ...archive,
+];
 export type PodcastEpisode = (typeof podcastEpisodes)[number];
 export const podcastTopics = [
-  ...new Set(stories.flatMap((story) => story.topics)),
+  ...new Set(podcastEpisodes.flatMap((story) => story.topics)),
 ];
 export function episodePath(episode: PodcastEpisode) {
   return `/inside-the-circle/${episode.slug}`;

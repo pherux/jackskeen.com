@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const episode = podcastEpisodes.find((item) => item.slug === slug);
   if (!episode) return {};
   return {
-    title: `${episode.name} | Roadmap Graduate Story`,
+    title: `${episode.name} | Inside the Circle`,
     description: episode.summary,
     alternates: { canonical: episodePath(episode) },
     robots: pageRobots(),
