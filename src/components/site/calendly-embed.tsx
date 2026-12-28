@@ -1,7 +1,8 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import Script from "next/script";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { roadmapContact } from "@/data/roadmap";
 import { trackConversion } from "@/lib/analytics";
 
@@ -13,6 +14,34 @@ type CalendlyWindow = Window & {
     }) => void;
   };
 };
+
+const campaignParams = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+] as const;
+
+function CalendlyLink({ href = roadmapContact.scheduler }: { href?: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      Open Jack’s calendar on Calendly
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+function CampaignCalendlyLink() {
+  const searchParams = useSearchParams();
+  const url = new URL(roadmapContact.scheduler);
+  // Forward only attribution tags, never other query parameters or attendee data.
+  for (const key of campaignParams) {
+    const value = searchParams?.get(key);
+    if (value) url.searchParams.set(key, value);
+  }
+  return <CalendlyLink href={url.href} />;
+}
 
 export function CalendlyEmbed({ contact = false }: { contact?: boolean }) {
   const Heading = contact ? "h2" : "h1";
@@ -92,14 +121,9 @@ export function CalendlyEmbed({ contact = false }: { contact?: boolean }) {
       )}
       <p className="rm-scheduling-fallback">
         Prefer a separate window?{" "}
-        <a
-          href={roadmapContact.scheduler}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open Jack’s calendar on Calendly
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        <Suspense fallback={<CalendlyLink />}>
+          <CampaignCalendlyLink />
+        </Suspense>
       </p>
       <Script
         src="https://assets.calendly.com/assets/external/widget.js"
